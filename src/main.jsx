@@ -251,7 +251,27 @@ function App() {
 
     setNotice('대기 인원 제한을 저장했어요.');
   });
+const resetQueue = () => {
+  const confirmed = window.confirm(
+    '정말 전체 대기표를 초기화할까요?\n모든 대기표와 기록이 삭제되고 번호가 001부터 다시 시작됩니다.'
+  );
 
+  if (!confirmed) return;
+
+  return run(async () => {
+    if (!isAdmin) throw new Error('운영진 권한이 필요해요.');
+
+    const { error } = await supabase.rpc('admin_reset_queue');
+
+    if (error) throw error;
+
+    localStorage.removeItem('mecha_ticket');
+    localStorage.removeItem('mecha_ticket_token');
+
+    setMyNo(0);
+    setNotice('전체 대기열이 초기화되었어요. 다음 번호는 001입니다.');
+  });
+};
   const login = () => run(async () => {
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
