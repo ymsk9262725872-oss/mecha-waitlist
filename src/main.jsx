@@ -526,13 +526,15 @@ const resetQueue = () => {
               >
                 <Megaphone size={18} /> 다음 대기자 호출
               </button>
+              </button>
+
               <button
-  className="button danger ghost full"
-  disabled={busy}
-  onClick={resetQueue}
->
-  <XCircle size={18} /> 전체 대기열 초기화
-</button>
+                className="button danger ghost full"
+                disabled={busy}
+                onClick={resetQueue}
+              >
+                <XCircle size={18} /> 전체 대기열 초기화
+              </button>
               <div className="listHeader">
                 <h4>전체 대기표</h4>
                 <button
